@@ -1,0 +1,29 @@
+name: Shared CI
+on:
+  push:
+    branches: [main, ci/shared-checks]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shared-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security:
+    uses: edcampbe/github-pipelines/.github/workflows/security.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      dependencies: false
+  static-ci:
+    uses: edcampbe/github-pipelines/.github/workflows/static-ci.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+  codeql-javascript-typescript:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
+    with:
+      language: javascript-typescript
+  dependency-review:
+    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@f04d5b29732b8c5acb198a2d456db0363a1c09a8
