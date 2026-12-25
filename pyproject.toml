@@ -10,12 +10,13 @@ dependencies = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ["api"]
 
 [project.optional-dependencies]
 test = ["pytest", "httpx"]
 
 [tool.setuptools.packages.find]
+where = ["api"]
 include = ["app*"]
 
 

@@ -25,3 +25,13 @@ jobs:
     uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
     with:
       language: python
+  codeql-javascript-typescript:
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
+    with:
+      language: javascript-typescript
+  dependency-review:
+    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94

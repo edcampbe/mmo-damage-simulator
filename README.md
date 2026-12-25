@@ -1,37 +1,46 @@
-# MMO Damage API
+# MMO Damage Simulator
 
-[Browser Swagger demo](https://edcampbe.github.io/mmo-damage-api/swagger/) · [React integration](https://edcampbe.github.io/mmo-damage-api/)
+[Open the simulator](https://edcampbe.github.io/mmo-damage-simulator/) · [Classic calculator](https://edcampbe.github.io/mmo-damage-simulator/classic.html) · [Swagger demo](https://edcampbe.github.io/mmo-damage-simulator/swagger/)
 
-## Local API
+Compare gear, order skills and see how war caps change expected damage in Black Desert Online. The models are community estimates. Saved builds stay in this browser.
 
-Use Python 3.12+ in a virtual environment.
+The React app and Swagger demo calculate locally. FastAPI exposes the same rules over HTTP for other clients. The test suite compares Python results with the browser modules before publishing the site.
 
-```sh
+## Run locally
+
+From the repository root, use Python 3.12 in a virtual environment and Node 22.18 or newer.
+
+~~~sh
 python -m pip install -e ".[test]"
+npm ci
+npm run build
+python -m http.server 8080 --bind 127.0.0.1 --directory dist
+~~~
+
+Open [the simulator](http://127.0.0.1:8080/). For the HTTP API, run the following in another terminal with the virtual environment active.
+
+~~~sh
 python -m uvicorn app.main:app --reload
-```
+~~~
 
-Open http://127.0.0.1:8000/docs or POST JSON to /api/v1/damage.
-The old /api/api/v1/damage path remains available for compatibility.
+[Local Swagger UI](http://127.0.0.1:8000/docs) sends real HTTP requests.
 
-```json
-{"attack_power":300,"accuracy":400,"target_dp":200,"target_evasion":400}
-```
+## Check a change
 
-Returns `{"final_damage":89.11}`. Supply four finite numbers. Invalid inputs return 422.
+~~~sh
+python -m pytest -q
+npm test
+python -m tests.parity
+python -m tests.combo_parity
+npm run build
+~~~
 
-## Rules and tests
+## Repository guide
 
-Base damage is attack minus defense, floored at zero. Hit chance is 67% plus one percentage point per four points of accuracy over evasion, limited to 10–100%. Apply the probability of at least one hit in two independent attempts and round damage to two decimal places. This is a simplified model.
+- [api](api/) contains the FastAPI routes, Python rules and class data.
+- [web](web/) contains React, styles and the static site build.
+- [shared](shared/) contains the JavaScript rules, example requests and OpenAPI contract used by the browser demos and tests.
+- [tests](tests/) covers the API, browser calculations and cross-language comparisons.
+- Read the [classic model](docs/calculator.md), [PvP rules](docs/pvp.md) and [combo model](docs/combos.md).
 
-Run `python -m pytest` and `node tests/browser.mjs` (Node 22.18+).
-Keep app/domain/rulesets/bdo_v1 and docs/v1/damage.js aligned using tests/cases.json.
-GitHub Pages serves static files from docs. Its Swagger demo computes locally, while FastAPI handles real HTTP requests.
-
-## PvP v2
-
-See [unrestricted PvP](docs/v2/index.md). Run `python -m tests.parity` and `node tests/pvp.mjs` alongside the v1 checks. Keep docs/v2/openapi.json in sync with app.openapi().
-
-## War and combo simulator
-
-[Combo request and caps](docs/v2/combos.md) · [Example](docs/v2/combo.json). Run `python -m tests.combo_parity` to check the browser implementation against Python. Update both caps.json and the presets in combo.js when revising war limits.
+The original API and UI main branches are preserved in the merge history. Make changes here.

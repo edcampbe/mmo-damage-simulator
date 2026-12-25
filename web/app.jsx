@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { calculateCombo } from "https://edcampbe.github.io/mmo-damage-api/v2/combo.js";
+import { calculateCombo } from "../shared/v2/combo.js";
 
 const initial = {
   attacker: {
@@ -594,7 +594,7 @@ function App() {
           </b>
           <nav>
             <a href="classic.html">Classic</a>
-            <a href="https://edcampbe.github.io/mmo-damage-api/swagger/">
+            <a href="./swagger/">
               API docs ↗
             </a>
           </nav>

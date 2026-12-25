@@ -1,22 +1,22 @@
-# GitHub Copilot / Agent instructions for mmo-damage-api 🔧
+# GitHub Copilot / Agent instructions for mmo-damage-simulator 🔧
 
 Brief, action-oriented guidance to get an AI coding agent productive in this repo.
 
 ## Big picture ✅
 - This is a small FastAPI microservice that exposes versioned damage rulesets at `/api/v1/damage`.
 - Layers:
-  - `app.api` — HTTP surface using Pydantic models (`app/api/v1/damage.py`).
-  - `app.services` — translation between API models and domain logic (`app/services/damage_service.py`).
-  - `app.domain.rulesets/*` — pure ruleset implementations (dataclasses and `compute_damage` functions). Example: `bdo_v1` in `app/domain/rulesets/bdo_v1/calculator.py`.
+  - `app.api` — HTTP surface using Pydantic models (`api/app/api/v1/damage.py`).
+  - `app.services` — translation between API models and domain logic (`api/app/services/damage_service.py`).
+  - `app.domain.rulesets/*` — pure ruleset implementations (dataclasses and `compute_damage` functions). Example: `bdo_v1` in `api/app/domain/rulesets/bdo_v1/calculator.py`.
   - `app.observability` — structured logging (structlog) and OpenTelemetry tracing (OTLP exporter).
 - Rulesets are selected by `req.ruleset` (string). Current supported set is `{"bdo_v1"}` in `damage_service.py`.
 
 ## What to change and how ✍️
 - Add a new ruleset:
-  1. Create `app/domain/rulesets/<your_name>/calculator.py` following the `bdo_v1` pattern: types (dataclasses/enums), `compute_damage(...) -> DamageBreakdown` and `to_dict()` on breakdown for API-friendly output.
-  2. Add the ruleset key to `SUPPORTED_RULESETS` in `app/services/damage_service.py`.
-  3. Ensure the API model fields (see `app/api/v1/damage.py`) map to your domain types; follow the enum string values (e.g. "Awakening").
-- Expand API shape: update `DamageRequest`/models in `app/api/v1/damage.py` and add tests under `tests/`.
+  1. Create `api/app/domain/rulesets/<your_name>/calculator.py` following the `bdo_v1` pattern: types (dataclasses/enums), `compute_damage(...) -> DamageBreakdown` and `to_dict()` on breakdown for API-friendly output.
+  2. Add the ruleset key to `SUPPORTED_RULESETS` in `api/app/services/damage_service.py`.
+  3. Ensure the API model fields (see `api/app/api/v1/damage.py`) map to your domain types; follow the enum string values (e.g. "Awakening").
+- Expand API shape: update `DamageRequest`/models in `api/app/api/v1/damage.py` and add tests under `tests/`.
 
 ## Conventions & patterns 🔍
 - Domain models use frozen `@dataclass` and `Enum` types — aim for pure, deterministic functions (no side effects) in `compute_damage`.

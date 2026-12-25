@@ -1,0 +1,11 @@
+{
+  "name": "mmo-damage-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node tests/browser.mjs && node tests/pvp.mjs"
+  },
+  "dependencies": {"react": "^19.2.3", "react-dom": "^19.2.3"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}

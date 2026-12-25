@@ -2,9 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.main import app
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 url = "/api/v2/pvp"
@@ -12,7 +11,7 @@ url = "/api/v2/pvp"
 
 @pytest.fixture
 def example():
-    return json.loads(Path("docs/v2/example.json").read_text())
+    return json.loads(Path("shared/v2/example.json").read_text())
 
 
 def test_reference(example):
@@ -21,19 +20,31 @@ def test_reference(example):
     data = result.json()
     assert data["effective_ap"] == [1039.9, 1048, 1057.4]
     assert data["hit_pct"] == 10
-    for key, value in dict(front=189, back=246, front_sa=121, back_sa=158,
-                           down=236, air=321).items():
+    for key, value in {
+        "front": 189,
+        "back": 246,
+        "front_sa": 121,
+        "back_sa": 158,
+        "down": 236,
+        "air": 321,
+    }.items():
         assert round(data["states"][key]["expected"]) == value
-    assert data["states"]["front"]["expected"] == pytest.approx(188.905, abs=.001)
+    assert data["states"]["front"]["expected"] == pytest.approx(188.905, abs=0.001)
 
 
-@pytest.mark.parametrize("mode,ap", [
-    ("mainhand", 698), ("succession", 701), ("awakening", 705), ("ascension", 705)
-])
+@pytest.mark.parametrize(
+    "mode,ap",
+    [("mainhand", 698), ("succession", 701), ("awakening", 705), ("ascension", 705)],
+)
 def test_modes(example, mode, ap):
     example["mode"] = mode
-    example["attacker"].update(main_ap=330, awakening_ap=340, gray_main_ap=700,
-                               gray_awakening_ap=710, accuracy=2000)
+    example["attacker"].update(
+        main_ap=330,
+        awakening_ap=340,
+        gray_main_ap=700,
+        gray_awakening_ap=710,
+        accuracy=2000,
+    )
     example["skill_crit_pct"] = 60
     example["defender"]["spec"] = "warrior:succession"
     data = client.post(url, json=example).json()
@@ -48,7 +59,14 @@ def test_minimum_and_multiple_rows(example):
     assert client.post(url, json=example).json()["states"]["front"]["expected"] == 8
 
 
-@pytest.mark.parametrize("patch", [{"rows": []}, {"mode": "unknown"}, {"skill_crit_pct": -1},
-                                   {"rows": [{"hits": 1.2, "damage_pct": 100, "pvp_pct": 10}]}])
+@pytest.mark.parametrize(
+    "patch",
+    [
+        {"rows": []},
+        {"mode": "unknown"},
+        {"skill_crit_pct": -1},
+        {"rows": [{"hits": 1.2, "damage_pct": 100, "pvp_pct": 10}]},
+    ],
+)
 def test_bad_input(example, patch):
     assert client.post(url, json=example | patch).status_code == 422

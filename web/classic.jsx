@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {createRoot} from "react-dom/client";
-import {calculateDamage} from "https://edcampbe.github.io/mmo-damage-api/v1/damage.js";
+import {calculateDamage} from "../shared/v1/damage.js";
 
 const stats = ["Attack power", "Accuracy", "Defense power", "Evasion"];
 const initial = [300,400,200,400];
@@ -21,7 +21,7 @@ function Calculator(){
   const damage = valid && calculateDamage({attack_power:ap,accuracy:acc,target_dp:dp,target_evasion:ev}).final_damage;
   function change(i,v){set(values.map((x,j)=>i===j?v:x))}
   return <>
-    <header><div><Icon n={0}/> MMO <span>Damage</span></div><a href="https://edcampbe.github.io/mmo-damage-api/swagger/">API docs ↗</a></header>
+    <header><div><Icon n={0}/> MMO <span>Damage</span></div><a href="./swagger/">API docs ↗</a></header>
     <main>
       <div className="intro"><div><small>◆　BLACK DESERT ONLINE　 /　 V1</small>
       <h1>Damage calculator</h1></div>
