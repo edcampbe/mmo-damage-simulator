@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edcampbe/github-pipelines/.github/workflows/security.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
+    uses: edcampbe/github-pipelines/.github/workflows/security.yml@f91ec4018bbcd73b7615ef2bb0db822d262ed604
     with:
       resolve-python: true
   python-ci:
