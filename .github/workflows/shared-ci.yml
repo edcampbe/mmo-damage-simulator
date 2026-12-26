@@ -22,7 +22,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f91ec4018bbcd73b7615ef2bb0db822d262ed604
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@6fe6fdc218ef4141ae0ac6e0d29d4b8cfbed05dd
     with:
       language: python
   codeql-javascript-typescript:
@@ -30,7 +30,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@f91ec4018bbcd73b7615ef2bb0db822d262ed604
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@6fe6fdc218ef4141ae0ac6e0d29d4b8cfbed05dd
     with:
       language: javascript-typescript
   dependency-review:
