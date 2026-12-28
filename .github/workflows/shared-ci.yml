@@ -34,4 +34,4 @@ jobs:
     with:
       language: javascript-typescript
   dependency-review:
-    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
+    uses: edcampbe/github-pipelines/.github/workflows/dependency-review.yml@6fe6fdc218ef4141ae0ac6e0d29d4b8cfbed05dd
